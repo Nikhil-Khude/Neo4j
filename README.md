@@ -1,2 +1,3 @@
-# Neo4j
-A collection of my Neo4j and Cypher query practice, covering graph database concepts, nodes, relationships, CRUD operations, and practical database exercises as part of my MCA learning journey.
+# Neo4j & Cypher Practice
+
+Exploring Graph Databases through hands-on Neo4j practice, Cypher queries, and real-world examples. 🚀
