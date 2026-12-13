@@ -51,3 +51,15 @@ CREATE(m)-[:BORROWED{borrowdate:date("2026-12-08")}]->(b)
 MATCH(m:members{name:"Sophie"})
 MATCH(b:book{title:"Harry Potter"})
 CREATE(m)-[:BORROWED{borrowdate:date("2026-11-25")}] -> (b)
+
+
+1. Find all books borrowed by Emma 
+MATCH(m:members)-[:BORROWED]->(b:book)
+WHERE m.name="Emma"
+RETURN b.title
+
+
+2. Find members who haven't borrowed any books 
+MATCH(m:members)
+WHERE NOT (m)-[:BORROWED]->()
+RETURN m.name
