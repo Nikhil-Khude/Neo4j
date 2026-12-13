@@ -63,3 +63,12 @@ RETURN b.title
 MATCH(m:members)
 WHERE NOT (m)-[:BORROWED]->()
 RETURN m.name
+
+
+3. Find books that have been borrowed more than once 
+MATCH(m:members)-[:BORROWED]->(b:book)
+WITH b,count(m) AS Totalborrows
+WHERE Totalborrows>1
+RETURN b.title,Totalborrows;
+
+4. Find the most recent borrower for each book 
