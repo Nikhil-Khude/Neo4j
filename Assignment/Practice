@@ -1,0 +1,53 @@
+There are three books: 'Harry Potter', 'Lord of the Rings', and 'The Hobbit' 
+CREATE
+(book1:book{title:"Harry Potter"}),
+(book2:book{title:'Lord of the Rings'}),
+(book3:book{title:'The Hobbit'});
+
+
+There are four members: Emma, Jack, Sophie, and David 
+CREATE
+(Emma:members{name:"Emma"}),
+(Jack:members{name:"Jack"}),
+(Sophie:members{name:"Sophie"}),
+(David:members{name:"David"});
+
+MATCH (b:book)
+WHERE b.title="Harry Potter"
+SET b.genres="Fantasy"
+
+
+MATCH(b1:book)
+WHERE b1.title='Lord of the Rings'
+SET b1.genre="Fantasy"
+
+
+MATCH(m:members)
+WHERE m.name="Jack"
+SET m.joiningdate=date('2024-03-15')
+
+MATCH(m:members)
+WHERE m.name="Sophie"
+SET m.joiningdate=date('2024-06-20')
+
+
+MATCH(m:members)
+WHERE m.name="David"
+SET m.joiningdate=date('2024-02-05')
+
+
+MATCH(m:members{name:"Emma"})
+MATCH(b:book{title:"Harry Potter"})
+CREATE(m)-[:BORROWED{borrowdate:date("2026-12-01")}]->(b)
+
+MATCH(m:members{name:"Emma"})
+MATCH(b:book{title:"The Hobbit"})
+CREATE(m)-[:BORROWED{borrowdate:date("2026-12-12")}]->(b)
+
+MATCH(m:members{name:"Jack"})
+MATCH(b:book{title:"Lord of the Rings"})
+CREATE(m)-[:BORROWED{borrowdate:date("2026-12-08")}]->(b)
+
+MATCH(m:members{name:"Sophie"})
+MATCH(b:book{title:"Harry Potter"})
+CREATE(m)-[:BORROWED{borrowdate:date("2026-11-25")}] -> (b)
