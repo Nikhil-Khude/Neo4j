@@ -19,3 +19,19 @@ RETURN r
 		
 -------------------------------------------------------------------------------------------------------
 
+
+// Example 1: Different types of relationships
+CREATE (p1:Person {name: 'John'})
+CREATE (p2:Person {name: 'Mary'})
+CREATE (c:Company {name: 'TechCorp'})
+CREATE
+    (p1)-[:WORKS_AT]->(c),
+    (p2)-[:MANAGES]->(c),
+    (p1)-[:REPORTS_TO]->(p2)
+
+// Example 2: Domain-specific relationships
+CREATE (user:Person {name: 'Alice'})
+CREATE (product:Product {name: 'Phone'})
+CREATE
+    (user)-[:PURCHASED]->(product),
+_______________________________________________________________________________________________________
